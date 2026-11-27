@@ -430,30 +430,55 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.publishDate.va
         <div class="mb-8 md:mb-12">
           <h2 class="text-gray-800 text-2xl lg:text-3xl font-bold text-center mb-4">Contact Us</h2>
 
-          <p class="max-w-screen-md text-gray-600 text-sm sm:text-base text-center mx-auto">Send us a message.</p>
+          <p class="max-w-screen-md text-gray-600 text-sm sm:text-base text-center mx-auto">Tell us about your project — we'll reply within 1–2 business days.</p>
         </div>
 
         <div class="lg:max-w-lg p-6 lg:px-10 lg:py-12 bg-white text-center border rounded-xl w-full">
           <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="b6692be3-0ae7-495b-bb87-6cb48f47e8c5" />
-            <input type="hidden" name="subject" value="New Contact Form Submission - Kometsoft" />
+            <input type="hidden" name="subject" id="contact-subject" value="Contact: General inquiry — Kometsoft" />
             <input type="hidden" name="from_name" value="Kometsoft Website" />
             <!-- Honeypot spam protection -->
             <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
             <div class="relative flex flex-wrap mb-6">
-              <input class="relative mb-2 md:mb-0 w-full py-4 pl-4 border border-gray-300 rounded-lg placeholder-gray-400 focus:border-primary-500 focus:ring-primary-500" type="text" name="name" placeholder="John" required />
+              <input class="relative mb-2 md:mb-0 w-full py-4 pl-4 border border-gray-300 rounded-lg placeholder-gray-400 focus:border-primary-500 focus:ring-primary-500" type="text" name="name" placeholder="John" autocomplete="name" required />
               <span class="absolute top-0 left-0 ml-4 -mt-2 px-2 inline-block text-sm bg-white text-gray-600">Name</span>
             </div>
 
             <div class="relative flex flex-wrap mb-6">
-              <input class="relative mb-2 md:mb-0 w-full py-4 pl-4 border border-gray-300 rounded-lg placeholder-gray-400 focus:border-primary-500 focus:ring-primary-500" type="email" name="email" placeholder="hello@mail.com" required />
+              <input class="relative mb-2 md:mb-0 w-full py-4 pl-4 border border-gray-300 rounded-lg placeholder-gray-400 focus:border-primary-500 focus:ring-primary-500" type="email" name="email" placeholder="hello@mail.com" autocomplete="email" required />
               <span class="absolute top-0 left-0 ml-4 -mt-2 px-2 inline-block text-sm bg-white text-gray-600">Email address</span>
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+              <div class="relative flex flex-wrap mb-6">
+                <input class="relative mb-2 md:mb-0 w-full py-4 pl-4 border border-gray-300 rounded-lg placeholder-gray-400 focus:border-primary-500 focus:ring-primary-500" type="text" name="company" placeholder="Acme Sdn Bhd" autocomplete="organization" />
+                <span class="absolute top-0 left-0 ml-4 -mt-2 px-2 inline-block text-sm bg-white text-gray-600">Company <span class="text-gray-400">(optional)</span></span>
+              </div>
+
+              <div class="relative flex flex-wrap mb-6">
+                <input class="relative mb-2 md:mb-0 w-full py-4 pl-4 border border-gray-300 rounded-lg placeholder-gray-400 focus:border-primary-500 focus:ring-primary-500" type="tel" name="phone" placeholder="+60 12-345 6789" autocomplete="tel" />
+                <span class="absolute top-0 left-0 ml-4 -mt-2 px-2 inline-block text-sm bg-white text-gray-600">Phone <span class="text-gray-400">(optional)</span></span>
+              </div>
+            </div>
+
             <div class="relative flex flex-wrap mb-6">
-              <textarea class="relative mb-2 md:mb-0 w-full py-4 pl-4 border border-gray-300 rounded-lg placeholder-gray-400 focus:border-primary-500 focus:ring-primary-500" name="message" placeholder="Your message" rows="4" required></textarea>
-              <span class="absolute top-0 left-0 ml-4 -mt-2 px-2 inline-block text-sm bg-white text-gray-600">Messages</span>
+              <select id="contact-topic" class="relative mb-2 md:mb-0 w-full py-4 pl-4 border border-gray-300 rounded-lg text-gray-800 focus:border-primary-500 focus:ring-primary-500 bg-white" name="topic" required>
+                <option value="" disabled selected>Select a topic</option>
+                <option value="aws">AWS consultation / managed services</option>
+                <option value="software">Custom software / app development</option>
+                <option value="migration">Cloud migration</option>
+                <option value="partnership">Partnership / vendor inquiry</option>
+                <option value="careers">Careers</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="absolute top-0 left-0 ml-4 -mt-2 px-2 inline-block text-sm bg-white text-gray-600">Topic</span>
+            </div>
+
+            <div class="relative flex flex-wrap mb-6">
+              <textarea class="relative mb-2 md:mb-0 w-full py-4 pl-4 border border-gray-300 rounded-lg placeholder-gray-400 focus:border-primary-500 focus:ring-primary-500" name="message" placeholder="How can we help?" rows="4" required></textarea>
+              <span class="absolute top-0 left-0 ml-4 -mt-2 px-2 inline-block text-sm bg-white text-gray-600">Message</span>
             </div>
 
             <button type="submit" id="submit-btn" class="w-full inline-flex items-center justify-center space-x-2 bg-primary-500 hover:bg-primary-600 text-primary-50 focus-visible:ring ring-primary-300 active:text-primary-200 text-sm sm:text-base font-semibold text-center rounded-lg outline-none transition duration-100 px-8 py-3">
@@ -464,7 +489,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.publishDate.va
               <span>Send</span>
             </button>
 
-            <div id="form-success" class="hidden mt-4 p-3 bg-green-100 text-green-700 rounded-lg text-sm">Thank you! Your message has been sent successfully.</div>
+            <div id="form-success" class="hidden mt-4 p-3 bg-green-100 text-green-700 rounded-lg text-sm">Thank you! Your message has been sent. We'll email you within 1–2 business days.</div>
             <div id="form-error" class="hidden mt-4 p-3 bg-red-100 text-red-700 rounded-lg text-sm">Something went wrong. Please try again later.</div>
 
             <p class="text-gray-500 text-center mt-4">By using this form, you agree to our <br /> <a href="/terms" class="hover:text-primary-500 active:text-primary-600 underline transition duration-100">Term of Service</a> and <a href="/privacy" class="hover:text-primary-500 active:text-primary-600 underline transition duration-100">Privacy Policy</a>.</p>
@@ -487,9 +512,37 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.publishDate.va
     const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
     const successMsg = document.getElementById('form-success') as HTMLElement;
     const errorMsg = document.getElementById('form-error') as HTMLElement;
+    const topicSelect = document.getElementById('contact-topic') as HTMLSelectElement;
+    const subjectInput = document.getElementById('contact-subject') as HTMLInputElement;
+
+    const topicLabels: Record<string, string> = {
+      aws: 'AWS consultation / managed services',
+      software: 'Custom software / app development',
+      migration: 'Cloud migration',
+      partnership: 'Partnership / vendor inquiry',
+      careers: 'Careers',
+      other: 'Other',
+    };
+
+    const updateSubject = () => {
+      const label = topicLabels[topicSelect.value] ?? 'General inquiry';
+      subjectInput.value = `Contact: ${label} — Kometsoft`;
+    };
+
+    const prefillTopic = () => {
+      const topic = new URLSearchParams(window.location.search).get('topic');
+      if (topic && topic in topicLabels) {
+        topicSelect.value = topic;
+        updateSubject();
+      }
+    };
+
+    topicSelect.addEventListener('change', updateSubject);
+    prefillTopic();
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      updateSubject();
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span>Sending...</span>';
       successMsg.classList.add('hidden');
@@ -506,6 +559,8 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.publishDate.va
         if (result.success) {
           successMsg.classList.remove('hidden');
           form.reset();
+          subjectInput.value = 'Contact: General inquiry — Kometsoft';
+          prefillTopic();
         } else {
           errorMsg.classList.remove('hidden');
         }

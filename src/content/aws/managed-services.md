@@ -226,5 +226,5 @@ We offer competitive SLAs for:
 
 ### Start Your Managed Services Journey
 
-Let us manage your AWS infrastructure while you focus on innovation. [Contact us](/#contact-us) for a free consultation and assessment.
+Let us manage your AWS infrastructure while you focus on innovation. [Contact us](/?topic=aws#contact-us) for a free consultation and assessment.
 

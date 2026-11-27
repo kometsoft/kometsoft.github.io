@@ -78,5 +78,5 @@ We have successfully migrated over 50+ applications to AWS for government agenci
 
 ### Get Started
 
-Ready to begin your cloud migration journey? [Contact us](/#contact-us) to schedule a free assessment.
+Ready to begin your cloud migration journey? [Contact us](/?topic=migration#contact-us) to schedule a free assessment.
 

@@ -181,5 +181,5 @@ Our AI/ML projects have achieved:
 
 ### Get Started with AI/ML
 
-Ready to implement AI in your organization? [Contact us](/#contact-us) to discuss your use case and explore possibilities.
+Ready to implement AI in your organization? [Contact us](/?topic=aws#contact-us) to discuss your use case and explore possibilities.
 

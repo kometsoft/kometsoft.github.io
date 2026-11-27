@@ -253,7 +253,7 @@ After your Well-Architected Review, we can help with:
 
 Don't wait for issues to arise. Be proactive about your AWS architecture.
 
-[Schedule a Review](/#contact-us) | [Download Sample Report](#)
+[Schedule a Review](/?topic=aws#contact-us) | [Download Sample Report](#)
 
 ### Frequently Asked Questions
 
@@ -274,5 +274,5 @@ No, our review includes hands-on assessment by certified experts, not just a que
 
 ### Start Your Review Today
 
-Ensure your AWS workloads are optimized, secure, and cost-effective. [Contact us](/#contact-us) to schedule your Well-Architected Review.
+Ensure your AWS workloads are optimized, secure, and cost-effective. [Contact us](/?topic=aws#contact-us) to schedule your Well-Architected Review.
 

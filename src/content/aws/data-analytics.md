@@ -130,5 +130,5 @@ AWS QuickSight is a fast, cloud-powered business intelligence service that makes
 
 ### Get Started with AWS Analytics
 
-Transform your data into insights today. [Contact us](/#contact-us) for a free consultation and demo of AWS QuickSight.
+Transform your data into insights today. [Contact us](/?topic=aws#contact-us) for a free consultation and demo of AWS QuickSight.
 

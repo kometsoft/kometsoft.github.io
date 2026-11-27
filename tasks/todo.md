@@ -1,11 +1,14 @@
-## Astro v6 upgrade fixes (Bun)
+## Contact form improvements
 
-- [x] Migrate legacy content config `src/content/config.ts` -> `src/content.config.ts` with loaders
-- [x] Fix Tailwind v4 PostCSS plugin (`@tailwindcss/postcss`) and rebuild
+- [x] Add Topic select, optional Company & Phone
+- [x] Clearer subtitle, fix Message label, autocomplete
+- [x] Dynamic email subject from topic; `?topic=` prefill
+- [x] Prefill-friendly CTAs from AWS pages
+- [x] Verify `bun run build`
 
-## Notes
+## Review
 
-- `bun run build` previously failed with `LegacyContentConfigError` (fixed by migration).
-- `bun run build` then failed in `@astrojs/tailwind` because Tailwind v4 moved its PostCSS plugin to `@tailwindcss/postcss`.
-- Astro v6 replaces `ViewTransitions` with `ClientRouter` from `astro:transitions`.
-
+- Form now collects: Name*, Email*, Company, Phone, Topic*, Message*
+- Email subject becomes `Contact: {topic label} — Kometsoft`
+- AWS CTAs use `/?topic=aws#contact-us` (migration pages use `topic=migration`)
+- Build: 19 pages OK
