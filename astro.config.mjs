@@ -15,6 +15,9 @@ const hubspotScripts = [
   'https://*.hubspot.com',
 ]
 
+// The chat widget loads a script, fetches its launcher config, and opens its panel in an iframe.
+const faktabot = 'https://faktabot.forgenull.com'
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://kometsoft.com.my',
@@ -22,7 +25,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   // Emits a <meta http-equiv="content-security-policy"> on every page, with hashes for
-  // Astro's own inline scripts/styles. GitHub Pages can't set response headers, so a
+  // Astro's own inline scripts/styles. GitHub Pages can't set response header
   // meta tag is the only option (frame-ancestors is therefore not enforceable here).
   security: {
     csp: {
@@ -32,16 +35,17 @@ export default defineConfig({
         "object-src 'none'",
         "form-action 'self' https://api.web3forms.com",
         "font-src 'self' https://fonts.cdnfonts.com",
-        "img-src 'self' data: https://*.hubspot.com https://*.hsforms.com https://*.hsforms.net https://*.hs-banner.com https://*.usemessages.com",
-        "connect-src 'self' https://api.web3forms.com https://*.hubspot.com https://*.hubapi.com https://*.hs-banner.com https://*.hscollectedforms.net https://*.hsforms.com https://*.hs-analytics.net https://*.usemessages.com",
-        "frame-src https://www.google.com https://*.hubspot.com https://*.usemessages.com",
+        `img-src 'self' data: ${faktabot} https://*.hubspot.com https://*.hsfonet https://*.hs-banner.com https://*.usemessages.com`,
+        `connect-src 'self' ${faktabot} https://api.web3forms.com https://*.hubspot.com https://*.hubapi.com https://*.hs-banner.com https://*.hscollectedforms.net
+https://*.hsforms.com https://*.hs-analytics.net https://*.usemessages.com`,
+        `frame-src ${faktabot} https://www.google.com https://*.hubspot.com https://*.usemessages.com`,
         'upgrade-insecure-requests',
       ],
       scriptDirective: {
-        resources: ["'self'", ...hubspotScripts],
+        resources: ["'self'", faktabot, ...hubspotScripts],
       },
       styleDirective: {
-        // HubSpot's chat/banner widgets set inline styles; style injection is low risk compared to script.
+        // HubSpot's chat/banner widgets set inline styles; style injection ispt.
         resources: ["'self'", "'unsafe-inline'"],
       },
     },
